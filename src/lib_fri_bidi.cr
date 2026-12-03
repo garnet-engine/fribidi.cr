@@ -1,4 +1,10 @@
-@[Link("fribidi", pkg_config: "fribidi")]
+# Windows has no pkg-config; vcpkg's x64-windows import library is found on
+# CRYSTAL_LIBRARY_PATH instead (see the README).
+{% if flag?(:win32) %}
+  @[Link("fribidi")]
+{% else %}
+  @[Link("fribidi", pkg_config: "fribidi")]
+{% end %}
 lib LibFriBidi
   fun get_bidi_types = fribidi_get_bidi_types(codepoints : UInt32*, length : Int32, types : UInt32*)
   fun get_bracket_types = fribidi_get_bracket_types(codepoints : UInt32*, length : Int32, types : UInt32*, brackets : UInt32*)
